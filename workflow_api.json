@@ -1,0 +1,100 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 424242424242,
+      "steps": 25,
+      "cfg": 7.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1,
+      "model": ["13", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0]
+    },
+    "class_type": "KSampler",
+    "_meta": { "title": "KSampler" }
+  },
+  "4": {
+    "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": { "title": "Load Checkpoint (SDXL Base 1.0)" }
+  },
+  "5": {
+    "inputs": { "width": 1024, "height": 1024, "batch_size": 1 },
+    "class_type": "EmptyLatentImage",
+    "_meta": { "title": "Empty Latent Image (Batch 1)" }
+  },
+  "6": {
+    "inputs": {
+      "text": "professional portrait photo of a man, photorealistic, sharp focus, 8k, soft professional studio lighting, detailed skin texture, gentle smile, looking at camera",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": { "title": "Positive Prompt" }
+  },
+  "7": {
+    "inputs": {
+      "text": "text, watermark, deformed, ugly, bad anatomy, illustration, anime, cartoon, blurry, low quality, distorted face, messy hair, artifacts",
+      "clip": ["4", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": { "title": "Negative Prompt" }
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2],
+      "tile_size": 512,
+      "overlap": 64
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": { "title": "VAE Decode (Tiled for 4GB VRAM)" }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "umair_identity_portrait",
+      "images": ["8", 0]
+    },
+    "class_type": "SaveImage",
+    "_meta": { "title": "Save Image" }
+  },
+  "10": {
+    "inputs": { "ipadapter_file": "ip-adapter-faceid-plusv2_sdxl.bin" },
+    "class_type": "IPAdapterModelLoader",
+    "_meta": { "title": "IPAdapter FaceID Model Loader" }
+  },
+  "11": {
+    "inputs": { "provider": "CPU", "model_name": "buffalo_l" },
+    "class_type": "IPAdapterInsightFaceLoader",
+    "_meta": { "title": "InsightFace Loader" }
+  },
+  "12": {
+    "inputs": { "image": "Umair Ejaz_Picture.jpg", "upload": "image" },
+    "class_type": "LoadImage",
+    "_meta": { "title": "Load Source Portrait" }
+  },
+  "13": {
+    "inputs": {
+      "model": ["4", 0],
+      "ipadapter": ["10", 0],
+      "image": ["12", 0],
+      "weight": 0.8,
+      "weight_faceidv2": 1.0,
+      "weight_type": "linear",
+      "combine_embeds": "concat",
+      "start_at": 0.0,
+      "end_at": 1.0,
+      "embeds_scaling": "V only",
+      "insightface": ["11", 0],
+      "clip_vision": ["14", 0]
+    },
+    "class_type": "IPAdapterFaceID",
+    "_meta": { "title": "IPAdapter Apply FaceID" }
+  },
+  "14": {
+    "inputs": { "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors" },
+    "class_type": "CLIPVisionLoader",
+    "_meta": { "title": "CLIP Vision Loader" }
+  }
+}

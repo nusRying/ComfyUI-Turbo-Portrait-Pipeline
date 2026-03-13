@@ -1,0 +1,29 @@
+# Models (Large Files)
+models/
+**/*.safetensors
+**/*.bin
+**/*.ckpt
+**/*.pt
+**/*.onnx
+
+# Outputs
+output/
+temp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# ComfyUI Specific
+input/
+db/
+custom_nodes/
+user/
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
